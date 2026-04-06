@@ -15,22 +15,19 @@ while (D < 0.0) or (D > 100000000.0):
 D1 = D / 2.0
 T = math.sqrt(D1*D1 + (2.0*D1/A))
 X = A * T
-M = 1.0 # REM compute inverse sinh
-if X < 0.0:
-    M = -1.0
-S = math.log(abs(X)+1.0)
-S1 = S + 1.0
-while True:
-    X1 = (math.exp(S) - math.exp(S*-1.0)) / 2.0 - abs(X)
-    S1 = X1 / (math.exp(S)+math.exp(S*-1.0)) / 2.0
-    S = S - S1 
-    if (abs(S1) <= 0.0000001):
-        break
-T1 = 1.0 / A*S*M
+S = math.asinh(X)
+# S = math.log(X + math.sqrt(X*X + 1))
+T1 = 1.0 / A*S
 V = A*T/math.sqrt(1.0+(A*T)*(A*T))
-print("Time on Earth: %013.3f years" % (2.0*T))
-print("Time on board: %013.3f years" % (2.0*T1))
-print("    Top speed: %0.11f c" % V)
+if (2.0 * T1) < 1.0:
+    T *= 365.25
+    T1 *= 365.25
+    unit = "days"
+else:
+    unit = "years"
+print(f"Time on Earth: {2.0*T:013.3f} {unit}")
+print(f"Time on board: {2.0*T1:013.3f} {unit}")
+print(f"    Top speed: {V:0.11f} c")
 # END
 # REM  ---------------------------
 # REM  APPEARED IN COMPUTERS IN
